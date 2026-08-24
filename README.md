@@ -1,50 +1,70 @@
-# Welcome to your Expo app 👋
+# Perfil Expo — Laboratorio 3.4 (Guía 8, SENA ADSO)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+App en React Native + Expo que implementa el módulo de perfil con
+actualización de fotografía (cámara y galería), permisos, estado y
+visualización, tal como pide el punto 3.4 de la guía.
 
-## Get started
+## Requisitos previos en tu computador
+- Node.js instalado (versión 18 o superior).
+- La app **Expo Go** instalada en tu teléfono (Play Store / App Store).
+  Debe ser la versión que soporta **Expo SDK 54**.
+- El teléfono y el computador conectados a la **misma red Wi-Fi**.
 
-1. Install dependencies
+## Pasos para ejecutar
 
+1. Descomprime el proyecto y abre una terminal dentro de la carpeta:
+   ```bash
+   cd PerfilExpo
+   ```
+
+2. Instala las dependencias:
    ```bash
    npm install
    ```
 
-2. Start the app
-
+3. Inicia el servidor de desarrollo:
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+4. Se abrirá una página en el navegador con un **código QR**.
+   - Abre la app **Expo Go** en tu teléfono.
+   - Android: toca "Scan QR code" dentro de Expo Go.
+   - iPhone: escanea el QR directamente con la cámara del teléfono
+     (te ofrecerá abrir en Expo Go).
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+5. La app se compilará y cargará en tu teléfono en unos segundos.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Si el QR no conecta
+- Confirma que el teléfono y el PC estén en la misma red Wi-Fi.
+- Si tu red bloquea conexiones LAN (redes de universidad, por ejemplo),
+  ejecuta en su lugar:
+  ```bash
+  npx expo start --tunnel
+  ```
+  (la primera vez te pedirá instalar el paquete `@expo/ngrok`, acepta).
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+## Estructura del proyecto
+```
+PerfilExpo/
+├── App.js                     # Punto de entrada
+├── app.json                   # Configuración de Expo y permisos
+├── babel.config.js
+├── package.json
+└── screens/
+    └── PantallaPerfil.js      # Toda la lógica del laboratorio 3.4
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Qué cubre PantallaPerfil.js
+- Botón **"Actualizar foto"** que abre un menú con Cámara / Galería / Cancelar.
+- Solicitud de permisos con `requestCameraPermissionsAsync` y
+  `requestMediaLibraryPermissionsAsync`, con mensaje claro si se rechazan.
+- Captura con `launchCameraAsync` y selección con `launchImageLibraryAsync`.
+- Indicador de carga (`ActivityIndicator`) mientras se procesa.
+- Modal de **confirmación** antes de reemplazar la foto de perfil
+  (reto de profundización).
+- Cancelar en cualquier punto sin modificar la fotografía actual.
+- Manejo de errores con `try/catch` y `Alert`.
+- Comentario de ejemplo (`subirFotoAlServidor`) mostrando cómo se
+  enviaría el URI por `multipart/form-data` a una API REST — no se
+  ejecuta porque no hay servidor real en este laboratorio.
